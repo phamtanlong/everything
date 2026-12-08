@@ -4,6 +4,7 @@ Repo dùng chung cho nhiều mục đích. GitHub Pages (PWA, thêm được và
 
 - [`katie-sdcard/`](katie-sdcard/): danh sách bài trên thẻ nhớ loa của Katie (số thứ tự + tên).
   Cập nhật sau khi đổi nội dung thẻ: cắm thẻ, chạy `python3 katie-sdcard/build.py`, commit `katie-sdcard/index.html`.
+  Thêm level truyện Raz-Kids mới thì khai báo số bài đầu tiên của level đó trong `STORY_LEVELS` (`build.py`).
 - Trang chủ còn link tới [Katie Phonics](https://phamtanlong.github.io/katie-phonics/).
 
 Thêm trang mới dạng PWA: tạo thư mục có `manifest.webmanifest` riêng, tạo icon emoji bằng

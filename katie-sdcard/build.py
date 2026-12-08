@@ -7,25 +7,34 @@ import html
 import os
 import re
 import sys
+import unicodedata
 from datetime import date
 
 CARD = sys.argv[1] if len(sys.argv) > 1 else "/Volumes/THENHO"
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "index.html")
 TRACK = re.compile(r"^(\d{3})\.(.+)\.mp3$", re.IGNORECASE)
 PEPPA = re.compile(r"^Peppa S(\d)(\d{2}) (.+)$")
+# Card names don't carry the Raz-Kids level: first track number of each level block.
+# Update when a new level is appended to the card.
+STORY_LEVELS = [(1, "E"), (411, "F"), (501, "G"), (593, "H"), (677, "I")]
 
 
 def pretty(title):
-    # The card's FAT names replaced ? and " with _: restore them for display.
-    title = re.sub(r"_(.+?)_", r"“\1”", title)
+    # The card's FAT names replaced ?, : and " with _: restore them for display.
+    title = re.sub(r"(?<!\S)_(\S.*?)_", r"“\1”", title)
+    title = title.replace("_ ", ": ")
     return title.replace("_", "?")
+
+
+def story_level(num):
+    return [lvl for start, lvl in STORY_LEVELS if start <= num][-1]
 
 
 tracks = []
 for name in os.listdir(CARD):
     m = TRACK.match(name)
     if m:
-        tracks.append((int(m.group(1)), m.group(2)))
+        tracks.append((int(m.group(1)), unicodedata.normalize("NFC", m.group(2))))
 tracks.sort()
 nums = [n for n, _ in tracks]
 if nums != list(range(1, len(nums) + 1)):
@@ -41,7 +50,7 @@ for num, title in tracks:
         heading = "Numberblocks"
         row = (num, "", title.removeprefix("Numberblocks "))
     else:
-        heading = "Truyện tiếng Anh"
+        heading = f"Truyện tiếng Anh – Level {story_level(num)}"
         row = (num, "", pretty(title))
     if not groups or groups[-1][0] != heading:
         groups.append((heading, []))
