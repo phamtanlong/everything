@@ -2,13 +2,43 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Everything</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#c9b8ff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Everything">
+<style>
+:root { color-scheme: light dark; --muted: #888; --card: #8881; --line: #8883; }
+body { font: 16px/1.4 system-ui, sans-serif; max-width: 640px; margin: 0 auto;
+       padding: max(16px, env(safe-area-inset-top)) 16px 16px; }
+h1 { font-size: 1.6em; margin: 8px 0 16px; }
+a.card { display: flex; align-items: center; gap: 14px; padding: 14px; margin-bottom: 12px;
+         border: 1px solid var(--line); border-radius: 16px; background: var(--card);
+         color: inherit; text-decoration: none; }
+a.card img { width: 56px; height: 56px; border-radius: 14px; }
+a.card b { display: block; font-size: 1.1em; }
+a.card span { color: var(--muted); font-size: .9em; }
+.src { color: var(--muted); font-size: .85em; margin: -6px 0 12px 4px; }
+.src a { color: inherit; }
+</style>
 </head>
 <body>
-<h1>Everything</h1>
-<ul>
-  <li><a href="katie-sdcard/">Thẻ nhớ loa của Katie – danh sách bài</a></li>
-</ul>
+<h1>🌈 Everything</h1>
+<a class="card" href="katie-sdcard/">
+  <img src="katie-sdcard/icon-192.png" alt="">
+  <div><b>Thẻ nhớ loa của Katie</b><span>Danh sách bài: số thứ tự + tên</span></div>
+</a>
+<a class="card" href="https://phamtanlong.github.io/katie-phonics/">
+  <img src="icon-phonics.png" alt="">
+  <div><b>Katie Phonics</b><span>Đánh vần tiếng Anh – mỗi trang một âm</span></div>
+</a>
+<p class="src">Mã nguồn: <a href="https://github.com/phamtanlong/katie-phonics">github.com/phamtanlong/katie-phonics</a></p>
+<script>
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");
+</script>
 </body>
 </html>

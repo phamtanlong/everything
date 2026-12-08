@@ -37,6 +37,9 @@ for num, title in tracks:
     if m:
         heading = f"Peppa Pig – Season {m.group(1)}"
         row = (num, f"S{m.group(1)}·{m.group(2)}", m.group(3))
+    elif title.startswith("Numberblocks "):
+        heading = "Numberblocks"
+        row = (num, "", title.removeprefix("Numberblocks "))
     else:
         heading = "Truyện tiếng Anh"
         row = (num, "", pretty(title))
@@ -62,11 +65,20 @@ page = f"""<!doctype html>
 <html lang="vi">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Thẻ nhớ loa của Katie – danh sách bài</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#ffb3cc">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Loa Katie">
 <style>
 :root {{ color-scheme: light dark; --muted: #888; --line: #8884; --accent: #e0457b; }}
-body {{ font: 16px/1.4 system-ui, sans-serif; max-width: 760px; margin: 0 auto; padding: 16px; }}
+body {{ font: 16px/1.4 system-ui, sans-serif; max-width: 760px; margin: 0 auto;
+       padding: max(16px, env(safe-area-inset-top)) 16px 16px; }}
+.home {{ color: var(--muted); font-size: .9em; text-decoration: none; }}
 h1 {{ font-size: 1.4em; margin: 0 0 4px; }}
 .meta {{ color: var(--muted); margin: 0 0 12px; }}
 input {{ width: 100%; box-sizing: border-box; font-size: 1em; padding: 10px 12px; background: Canvas; color: CanvasText;
@@ -81,7 +93,8 @@ li {{ display: flex; gap: 10px; padding: 6px 2px; border-bottom: 1px solid var(-
 </style>
 </head>
 <body>
-<h1>Thẻ nhớ loa của Katie</h1>
+<a class="home" href="../">← Everything</a>
+<h1>🐷 Thẻ nhớ loa của Katie</h1>
 <p class="meta">{len(tracks)} bài · bấm số trên loa để chọn bài · cập nhật {date.today():%d/%m/%Y}</p>
 <input id="q" type="search" placeholder="Tìm theo số hoặc tên bài…" autocomplete="off">
 {"".join(sections)}
@@ -99,6 +112,7 @@ q.addEventListener('input', () => {{
     sec.classList.toggle('hidden', !any);
   }}
 }});
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('../sw.js');
 </script>
 </body>
 </html>

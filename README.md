@@ -1,6 +1,10 @@
 # everything
 
-Repo dùng chung cho nhiều mục đích. GitHub Pages: https://phamtanlong.github.io/everything/
+Repo dùng chung cho nhiều mục đích. GitHub Pages (PWA, thêm được vào màn hình chính trên điện thoại): https://phamtanlong.github.io/everything/
 
 - [`katie-sdcard/`](katie-sdcard/): danh sách bài trên thẻ nhớ loa của Katie (số thứ tự + tên).
   Cập nhật sau khi đổi nội dung thẻ: cắm thẻ, chạy `python3 katie-sdcard/build.py`, commit `katie-sdcard/index.html`.
+- Trang chủ còn link tới [Katie Phonics](https://phamtanlong.github.io/katie-phonics/).
+
+Thêm trang mới dạng PWA: tạo thư mục có `manifest.webmanifest` riêng, tạo icon emoji bằng
+`python3 tools/make_icons.py 🐷 '#ffb3cc' <thư-mục>`, và đăng ký service worker chung `../sw.js`.
