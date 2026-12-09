@@ -12,7 +12,7 @@ from datetime import date
 
 CARD = sys.argv[1] if len(sys.argv) > 1 else "/Volumes/THENHO"
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "index.html")
-TRACK = re.compile(r"^(\d{3})\.(.+)\.mp3$", re.IGNORECASE)
+TRACK = re.compile(r"^(\d{3,4})\.(.+)\.mp3$", re.IGNORECASE)
 PEPPA = re.compile(r"^Peppa S(\d)(\d{2}) (.+)$")
 # Card names don't carry the Raz-Kids level: first track number of each level block.
 # Update when a new level is appended to the card.
@@ -96,7 +96,7 @@ h2 {{ font-size: 1.1em; margin: 24px 0 6px; color: var(--accent); }}
 h2 small {{ color: var(--muted); font-weight: normal; }}
 ol {{ list-style: none; padding: 0; margin: 0; }}
 li {{ display: flex; gap: 10px; padding: 6px 2px; border-bottom: 1px solid var(--line); }}
-.n {{ font: bold 1.05em ui-monospace, monospace; min-width: 3ch; }}
+.n {{ font: bold 1.05em ui-monospace, monospace; min-width: 4ch; }}
 .tag {{ color: var(--muted); font: .9em ui-monospace, monospace; padding-top: .1em; }}
 .hidden {{ display: none; }}
 </style>
