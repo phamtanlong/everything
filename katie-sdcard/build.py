@@ -2,8 +2,11 @@
 """Generate index.html listing the tracks on Katie's speaker SD card.
 
 Usage: python3 build.py [CARD_DIR]   (default: /Volumes/THENHO)
+Track titles link to their YouTube source from youtube.json ({card title: url}), written by
+KatieNewAudio/scripts/youtube_links.py.
 """
 import html
+import json
 import os
 import re
 import sys
@@ -11,9 +14,13 @@ import unicodedata
 from datetime import date
 
 CARD = sys.argv[1] if len(sys.argv) > 1 else "/Volumes/THENHO"
-OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "index.html")
+HERE = os.path.dirname(os.path.abspath(__file__))
+OUT = os.path.join(HERE, "index.html")
 TRACK = re.compile(r"^(\d{3,4})\.(.+)\.mp3$", re.IGNORECASE)
-PEPPA = re.compile(r"^Peppa S(\d)(\d{2}) (.+)$")
+SERIES = re.compile(r"^(Peppa|Ben and Holly) S(\d)(\d{2}) (.+)$")
+SERIES_NAMES = {"Peppa": "Peppa Pig", "Ben and Holly": "Ben & Holly"}
+with open(os.path.join(HERE, "youtube.json"), encoding="utf-8") as f:
+    LINKS = json.load(f)
 # Card names don't carry the Raz-Kids level: first track number of each level block.
 # Update when a new level is appended to the card.
 STORY_LEVELS = [(1, "E"), (411, "F"), (501, "G"), (593, "H"), (677, "I")]
@@ -40,18 +47,19 @@ nums = [n for n, _ in tracks]
 if nums != list(range(1, len(nums) + 1)):
     sys.exit(f"track numbers are not contiguous 1..{len(nums)}")
 
-groups = []  # [(heading, [(num, tag, title)])]
+groups = []  # [(heading, [(num, tag, title, url)])]
 for num, title in tracks:
-    m = PEPPA.match(title)
+    url = LINKS.get(title)
+    m = SERIES.match(title)
     if m:
-        heading = f"Peppa Pig – Season {m.group(1)}"
-        row = (num, f"S{m.group(1)}·{m.group(2)}", m.group(3))
+        heading = f"{SERIES_NAMES[m.group(1)]} – Season {m.group(2)}"
+        row = (num, f"S{m.group(2)}·{m.group(3)}", m.group(4), url)
     elif title.startswith("Numberblocks "):
         heading = "Numberblocks"
-        row = (num, "", title.removeprefix("Numberblocks "))
+        row = (num, "", title.removeprefix("Numberblocks "), url)
     else:
         heading = f"Truyện tiếng Anh – Level {story_level(num)}"
-        row = (num, "", pretty(title))
+        row = (num, "", pretty(title), url)
     if not groups or groups[-1][0] != heading:
         groups.append((heading, []))
     groups[-1][1].append(row)
@@ -62,8 +70,11 @@ for heading, rows in groups:
     items = "\n".join(
         f'<li><span class="n">{num:03d}</span>'
         + (f'<span class="tag">{tag}</span>' if tag else "")
-        + f'<span class="t">{html.escape(title)}</span></li>'
-        for num, tag, title in rows
+        + (
+            f'<a class="t" href="{html.escape(url)}" target="_blank" rel="noopener">{html.escape(title)}</a></li>'
+            if url else f'<span class="t">{html.escape(title)}</span></li>'
+        )
+        for num, tag, title, url in rows
     )
     sections.append(
         f'<section><h2>{html.escape(heading)} <small>{first:03d}–{last:03d}</small></h2>\n'
@@ -98,6 +109,9 @@ ol {{ list-style: none; padding: 0; margin: 0; }}
 li {{ display: flex; gap: 10px; padding: 6px 2px; border-bottom: 1px solid var(--line); }}
 .n {{ font: bold 1.05em ui-monospace, monospace; min-width: 4ch; }}
 .tag {{ color: var(--muted); font: .9em ui-monospace, monospace; padding-top: .1em; }}
+a.t {{ color: inherit; text-decoration: none; flex: 1; }}
+a.t::after {{ content: " ▶"; color: var(--accent); font-size: .8em; }}
+a.t:hover {{ text-decoration: underline; }}
 .hidden {{ display: none; }}
 </style>
 </head>
