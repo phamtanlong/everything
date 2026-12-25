@@ -7,7 +7,7 @@ Repo dùng chung cho nhiều mục đích. GitHub Pages (PWA, thêm được và
   Tên bài có link YouTube lấy từ `katie-sdcard/youtube.json`; thêm tập mới thì chạy lại
   `python3 scripts/youtube_links.py` trong thư mục KatieNewAudio trước khi build.
   Thêm level truyện Raz-Kids mới thì khai báo số bài đầu tiên của level đó trong `STORY_LEVELS` (`build.py`).
-- Trang chủ còn link tới [Katie Phonics](https://phamtanlong.github.io/katie-phonics/).
+- Trang chủ còn link tới [Katie Phonics](https://phamtanlong.github.io/katie-phonics/) và [Katie học vẽ](https://phamtanlong.github.io/katie-drawing/) (mã nguồn: [katie-drawing](https://github.com/phamtanlong/katie-drawing)).
 
 Thêm trang mới dạng PWA: tạo thư mục có `manifest.webmanifest` riêng, tạo icon emoji bằng
 `python3 tools/make_icons.py 🐷 '#ffb3cc' <thư-mục>`, và đăng ký service worker chung `../sw.js`.
